@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Item Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>{{ item?.title }}</h2>
+  <p><strong>Type:</strong> {{ item?.type }}</p>
+  <p><strong>Description:</strong> {{ item?.description }}</p>
+  <p><strong>Date:</strong> {{ item?.date?.toDate() | date }}</p>
+
+  <ion-button expand="block" (click)="goBack()">Back</ion-button>
+</ion-content>
+

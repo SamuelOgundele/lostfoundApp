@@ -1,13 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ItemService, LostFoundItem } from '../services/item.service';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-home',
-  templateUrl: 'home.page.html',
-  styleUrls: ['home.page.scss'],
-  standalone: false,
+  templateUrl: './home.page.html',
+  styleUrls: ['./home.page.scss'],
 })
-export class HomePage {
+export class HomePage implements OnInit {
+  items: LostFoundItem[] = [];
 
-  constructor() {}
+  constructor(
+    private itemService: ItemService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
+  ngOnInit() {
+    this.itemService.getItems().subscribe(data => {
+      this.items = data;
+    });
+  }
+
+  async logout() {
+    await this.authService.logout();
+    this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
 }
+
+
