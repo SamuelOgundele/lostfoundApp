@@ -1,0 +1,7 @@
+{
+  "name": "lostfoundApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
